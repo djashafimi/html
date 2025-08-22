@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" />
+</head>
+<body>
+  <input type="text" id="date_of_birth" placeholder="Select date of birth" />
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+  <script>
+    $(document).ready(function () {
+      $('#date_of_birth').daterangepicker({
+        singleDatePicker: true,
+        showDropdowns: true,
+        autoUpdateInput: false, // Don't fill the field on load
+        minYear: 1950,
+        maxYear: 2007,
+        locale: {
+          format: 'DD/MM/YYYY'
+        }
+      });
+
+      // Update input value when date selected
+      $('#date_of_birth').on('apply.daterangepicker', function (ev, picker) {
+        $(this).val(picker.startDate.format('DD/MM/YYYY'));
+      });
+    });
+  </script>
+</body>
+</html>

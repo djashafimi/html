@@ -1,0 +1,17 @@
+<script>
+    class Product {
+        constructor(details) {
+            this.name = details.name;
+            this.price = details.price;
+        }
+    
+        display() {
+            document.write("Product Name: " + this.name + "<br>");
+            document.write("Price: ₹" + this.price + "<br>");
+        }
+    }
+    
+    // Example usage:
+    let product = new Product({ name: "Pen", price: 10 });
+    product.display();
+    </script>

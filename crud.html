@@ -1,0 +1,62 @@
+<script>
+class ArrayHandler {
+    constructor() {
+      this.items = [];
+      this.count = 0;
+    }
+  
+    add(value) {
+      this.items[this.count] = value;
+      this.count++;
+      document.write("<p>Added: " + value + "</p>");
+    }
+  
+    update(index, newValue) {
+      if (index >= 0 && index < this.count) {
+        document.write("<p>Updated index " + index + " from " + this.items[index] + " to " + newValue + "</p>");
+        this.items[index] = newValue;
+      } else {
+        document.write("<p style='color:red;'>Invalid index for update.</p>");
+      }
+    }
+  
+    delete(index) {
+      if (index >= 0 && index < this.count) {
+        document.write("<p>Deleted item at index " + index + ": " + this.items[index] + "</p>");
+        for (let i = index; i < this.count - 1; i++) {
+          this.items[i] = this.items[i + 1];
+        }
+        this.count--;
+        this.items[this.count] = undefined;
+      } else {
+        document.write("<p style='color:red;'>Invalid index for deletion.</p>");
+      }
+    }
+  
+    show() {
+      document.write("<p>Array contents: ");
+      for (let i = 0; i < this.count; i++) {
+        document.write(this.items[i] + " ");
+      }
+      document.write("</p>");
+    }
+  }
+  
+  // Using the class
+  const handler = new ArrayHandler();
+  
+  handler.add("Apple");
+  handler.add("Banana");
+  handler.add("Mango");
+  
+  handler.show();  // Apple Banana Mango
+  
+  handler.update(1, "Orange");
+  handler.show();  // Apple Orange Mango
+  
+  handler.delete(0);
+  handler.show();  // Orange Mango
+  
+  handler.delete(5); // Invalid index
+  </script>
+  

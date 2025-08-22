@@ -1,0 +1,28 @@
+<script>
+class Person {
+  constructor(name, age) {
+    this.name = name;
+    this.age = age;
+  }
+  introduce() {
+    document.write("Hi, I am "+this.name+" and I am "+this.age+" years old.");
+  }
+}
+class Student extends Person {
+  constructor(name, age, grade) {
+    super(name, age); 
+    this.grade = grade;
+  }
+  study() {
+    document.write(this.name+" is studying in grade"+this.grade+"</br>");
+  }
+  introduce() {
+   
+    document.write("I am also a student in grade "+this.grade);
+  }
+}
+ obj1 = new Student("Asha", 16, 10);
+ obj1.study();
+obj1.introduce();
+
+</script>

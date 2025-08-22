@@ -1,0 +1,16 @@
+<script>
+    class Students{
+        details(){
+            document.write("Hello scope")
+        }
+    }
+    class college extends Students{
+        details(name){
+            document.write("Hello world"+name)
+        }
+
+    }
+    obj=new college()
+    // obj.profile()
+    obj.details("Anu")
+</script>
